@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Bear Gift</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef5, #e4d9ff);
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(180, 60, 120, .2);
+  }
+
+  h1 { color: #d6336c; font-size: clamp(1.4rem, 6vw, 2rem); margin-bottom: 8px; }
+  p  { color: #6b4a5a; line-height: 1.5; }
+
+  .stage { height: 300px; display: flex; align-items: flex-end; justify-content: center; margin: 16px 0; }
+
+  /* Gift box */
+  .gift { position: relative; width: 170px; height: 150px; cursor: pointer; border: none; background: none; animation: shake 1.6s infinite; }
+  .box  { position: absolute; bottom: 0; left: 10px; width: 150px; height: 110px; background: #e64980; border-radius: 8px; }
+  .lid  { position: absolute; top: 20px; left: 0; width: 170px; height: 32px; background: #f06595; border-radius: 8px; }
+  .ribbon { position: absolute; bottom: 0; left: 73px; width: 24px; height: 130px; background: #ffe066; }
+  .bow  { position: absolute; top: -14px; left: 55px; font-size: 40px; }
+
+  @keyframes shake {
+    0%, 70%, 100% { transform: rotate(0); }
+    75% { transform: rotate(-5deg); }
+    85% { transform: rotate(5deg); }
+    95% { transform: rotate(-3deg); }
+  }
+
+  /* Teddy bear */
+  .teddy { display: none; width: 230px; cursor: pointer; }
+  .teddy.show { display: block; animation: pop .7s ease; }
+  .teddy.hug  { animation: hug .5s ease; }
+
+  @keyframes pop {
+    0%   { transform: scale(0) translateY(100px); }
+    70%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  @keyframes hug { 50% { transform: scale(1.12) rotate(4deg); } }
+
+  .btn {
+    margin-top: 14px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    color: #fff;
+    background: #d6336c;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .btn:hover { transform: scale(1.07); }
+
+  .heart { position: fixed; bottom: -40px; pointer-events: none; animation: float 3s linear forwards; }
+  @keyframes float { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <h1 id="title">Aap ke liye ek Gift! 🎁</h1>
+    <p id="message">Gift box par click karein</p>
+
+    <div class="stage">
+      <button class="gift" id="gift" aria-label="Gift kholein">
+        <span class="box"></span>
+        <span class="lid"></span>
+        <span class="ribbon"></span>
+        <span class="bow">🎀</span>
+      </button>
+
+      <svg class="teddy" id="teddy" viewBox="0 0 200 240" aria-label="Teddy bear">
+        <!-- Ears -->
+        <circle cx="55" cy="40" r="28" fill="#a9713f"/>
+        <circle cx="145" cy="40" r="28" fill="#a9713f"/>
+        <circle cx="55" cy="40" r="15" fill="#e8bd91"/>
+        <circle cx="145" cy="40" r="15" fill="#e8bd91"/>
+        <!-- Arms and body -->
+        <ellipse cx="45" cy="160" rx="22" ry="38" fill="#a9713f" transform="rotate(30 45 160)"/>
+        <ellipse cx="155" cy="160" rx="22" ry="38" fill="#a9713f" transform="rotate(-30 155 160)"/>
+        <ellipse cx="100" cy="170" rx="55" ry="55" fill="#b97f4a"/>
+        <ellipse cx="100" cy="178" rx="34" ry="36" fill="#e8bd91"/>
+        <!-- Feet -->
+        <circle cx="60" cy="212" r="26" fill="#a9713f"/>
+        <circle cx="140" cy="212" r="26" fill="#a9713f"/>
+        <circle cx="60" cy="212" r="14" fill="#e8bd91"/>
+        <circle cx="140" cy="212" r="14" fill="#e8bd91"/>
+        <!-- Head -->
+        <circle cx="100" cy="82" r="62" fill="#b97f4a"/>
+        <ellipse cx="100" cy="103" rx="30" ry="24" fill="#f3d3ae"/>
+        <!-- Face -->
+        <circle cx="76" cy="72" r="7" fill="#2b1b10"/>
+        <circle cx="124" cy="72" r="7" fill="#2b1b10"/>
+        <circle cx="78" cy="70" r="2" fill="#fff"/>
+        <circle cx="126" cy="70" r="2" fill="#fff"/>
+        <ellipse cx="100" cy="95" rx="10" ry="7" fill="#4a2c17"/>
+        <path d="M100 102 V110 M88 111 Q100 122 112 111" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Bow tie -->
+        <path d="M100 142 L74 130 V156 Z M100 142 L126 130 V156 Z" fill="#e64980"/>
+        <circle cx="100" cy="142" r="8" fill="#d6336c"/>
+      </svg>
+    </div>
+
+    <button class="btn" id="btn">Gift Kholein</button>
+  </main>
+
+<script>
+  const gift = document.getElementById("gift");
+  const teddy = document.getElementById("teddy");
+  const btn = document.getElementById("btn");
+  const title = document.getElementById("title");
+  const message = document.getElementById("message");
+
+  // Yahan apne messages likhein
+  const messages = [
+    "Ek pyari si jhappi aap ke liye 🤗",
+    "Aap bohat special hain 💖",
+    "Hamesha muskurate rahein 😊",
+    "Yeh teddy aap ko yaad dilayega ke koi aap ko yaad karta hai 🧸"
+  ];
+  let count = 0;
+  let opened = false;
+
+  function openGift() {
+    opened = true;
+    gift.style.display = "none";
+    teddy.classList.add("show");
+    title.textContent = "Surprise! 🧸";
+    message.textContent = messages[0];
+    btn.textContent = "Jhappi Do 🤗";
+    hearts(25);
+  }
+
+  function hugTeddy() {
+    count = (count + 1) % messages.length;
+    message.textContent = messages[count];
+    teddy.classList.remove("show", "hug");
+    teddy.style.display = "block";
+    void teddy.getBoundingClientRect(); // animation dobara chalane ke liye
+    teddy.classList.add("hug");
+    hearts(10);
+  }
+
+  function hearts(total) {
+    const icons = ["❤️", "💖", "💕", "✨"];
+    for (let i = 0; i < total; i++) {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * 95 + "vw";
+      h.style.fontSize = 16 + Math.random() * 22 + "px";
+      h.style.animationDelay = Math.random() + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4200);
+    }
+  }
+
+  gift.addEventListener("click", openGift);
+  teddy.addEventListener("click", hugTeddy);
+  btn.addEventListener("click", () => opened ? hugTeddy() : openGift());
+</script>
+</body>
+</html>
+</body>
+</html>
